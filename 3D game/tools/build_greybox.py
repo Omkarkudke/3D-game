@@ -12,6 +12,7 @@ Coordinates in the 3D files follow glTF: 1 unit = 1 metre, +Y up, +X = east, -Z 
 Origin (0,0,0) = Chhatrapati Shivaji Maharaj statue.
 
 Run:  python tools/build_greybox.py      Needs: numpy, shapely, pillow
+      python tools/build_greybox.py --game    packs the playable game (game/city_data.js) instead
 """
 import base64
 import hashlib
@@ -36,6 +37,7 @@ LANDMARKS_PATH = ROOT / "data/beed_landmarks.json"
 AREA_PATH = ROOT / "data/play_area.geojson"
 OUT_DIR = ROOT / "build/greybox"
 PREVIEW_DIR = ROOT / "preview"
+GAME = "--game" in sys.argv
 
 FLOOR_H = 3.2
 PARAPET = 0.6
@@ -291,6 +293,12 @@ ctx = SimpleNamespace(ms=ms, materials=MATERIALS, roads=roads, buildings=buildin
                       island_r=island_r, ring_r=ring_r, pois=pois, out_dir=OUT_DIR, free_spot=free_spot,
                       nudge_off_roads=nudge_off_roads, bashirganj_yaw=bashir_yaw)
 chowk.modify_buildings(ctx)
+
+if GAME:                                       # fill gaps with real footprints OpenStreetMap doesn't have
+    import build_game
+    chowk.make_sign_texture = lambda path, *a, **k: path       # reuse the sign images already built (they need Windows fonts)
+    stats["buildings_extra"] = build_game.add_extra_buildings(buildings, area, road_union, parks, CENTER, BUILDING_PALETTE, h01,
+                                                              FLOOR_H, PARAPET)
 
 # ================================================================== ground + parks
 minx, miny, maxx, maxy = area.bounds
@@ -585,6 +593,10 @@ for x, y, key in trees:
         if r > 3.0:
             ms(mat).blob(x + r * 0.45, y - r * 0.3, trunk_h + r * 0.6, r * 0.6, r * 0.6, r * 0.5)
 stats["trees"] = len(trees)
+
+if GAME:
+    build_game.pack(globals())
+    sys.exit()
 
 # ================================================================== write outputs
 OUT_DIR.mkdir(parents=True, exist_ok=True)

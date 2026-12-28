@@ -3,7 +3,14 @@
 A real-scale 3D model of central Beed, about 1 km². It covers Shivaji Chowk, Bashirganj and Karanja Road, Subhash Road, and Nagar Naka / Bamb Circle.
 Shivaji Chowk has hand-placed detail, modelled by eye from Street View screenshots.
 
-## See it now
+## Play the game
+Open **`game/index.html`** (needs internet for the 3D library). Drive the jeep or walk, on a phone or a computer.
+The **Graphics** button has a switch for each of the 12 effects and three quality modes. *Auto 60 fps* lowers detail when frames are late.
+
+`game/city_data.js` is generated: `python tools/build_greybox.py --game`. It also adds 181 building footprints and heights that
+OpenStreetMap is missing (Google Open Buildings, CC BY 4.0, and Microsoft, via Overture Maps). Ground textures are Poly Haven (CC0).
+
+## See the older greybox
 Double-click **`preview/index.html`**. It opens in Chrome or Edge. The first time, it needs internet to load the 3D library.
 
 - W A S D or the arrow keys move you. Hold Shift to run.
