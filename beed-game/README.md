@@ -7,8 +7,10 @@ Drive a jeep or walk around a real-scale 1 km² of central Beed. Runs in a brows
 | File | What |
 |---|---|
 | `index.html` | The game: rendering, driving, walking, controls, menus |
-| `city_data.js` | The city: roads, 490 buildings, trees, ground textures (generated) |
+| `city_data.js` | The city: roads, 1,780 buildings, 192 named shops, trees, ground textures (generated) |
 | `statue_data.js` | The Shivaji Maharaj statue, in a detailed and a light version (generated) |
+| `data/open_data.json` | Downloaded open data: building outlines, heights, shop names, extra lanes |
+| `tools/fetch_open_data.py` | Refreshes `open_data.json`, about 30 seconds. Then run `build_game.py` |
 | `tools/build_game.py` | Makes `city_data.js`. Run `python "3D game/tools/build_greybox.py" --game` from the repository root |
 | `tools/build_statue.py` | Makes `statue_data.js`. Run `python beed-game/tools/build_statue.py`, about 30 seconds |
 
@@ -20,6 +22,11 @@ The current frame rate is at the bottom of that sheet.
 
 **Computer keys:** W A S D move, Space brakes, Shift runs, E gets in or out, M opens the map, 1 to 5 jump to landmarks.
 
+## What is real and what is guessed
+- **From real data:** building outlines, most heights (2023 estimates, rounded to whole floors), roads, business names.
+- **Guessed:** wall colours, windows, balconies, shutters, sign designs. A shop's map point can be 10 to 30 m off, so its sign may hang on a neighbour.
+
 ## Credits
-Map © OpenStreetMap contributors (ODbL). Extra buildings: Google Open Buildings (CC BY 4.0) and Microsoft, via Overture Maps.
+Map © OpenStreetMap contributors (ODbL). Extra buildings, lanes and places: Overture Maps (Google Open Buildings CC BY 4.0, Microsoft, Meta, Foursquare, TomTom).
+Heights: Google Open Buildings 2.5D Temporal (CC BY 4.0).
 Ground textures and the horse sculpture (re-posed): Poly Haven (CC0).

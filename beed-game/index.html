@@ -69,7 +69,7 @@ button:active{background:var(--hot);color:#2a1020}
 <div id="note" role="status" hidden></div>
 <section id="map" class="sheet" aria-label="Map" hidden><header><h2>Central Beed</h2><button data-close>Close</button></header>
 <canvas id="big"></canvas><div id="spots"></div>
-<p>Map data © OpenStreetMap contributors (ODbL). Extra buildings: Google Open Buildings (CC BY 4.0) and Microsoft, through Overture Maps. Ground textures: Poly Haven (CC0).</p></section>
+<p>Map data © OpenStreetMap contributors (ODbL). Extra buildings, lanes and shop names: Overture Maps, with data from Google Open Buildings (CC BY 4.0), Microsoft, Meta, Foursquare and TomTom. Heights: Google Open Buildings 2.5D (CC BY 4.0). Horse sculpture and ground textures: Poly Haven (CC0).</p></section>
 <section id="looks" class="sheet" aria-label="Graphics" hidden><header><h2>Graphics</h2><button data-close>Close</button></header>
 <div class="row" id="quality"></div><div id="list"></div><div class="row" style="margin-top:10px"><button id="allOn">All on</button><button id="allOff">All off</button></div>
 <p id="perf"></p></section>
@@ -192,7 +192,7 @@ float beedShadow(sampler2D m, vec2 size, float inten, float bias, float rad, vec
       for (int i=0;i<12;i++){ if (float(i) >= uTap) break; float r = sqrt((float(i)+.5)/uTap)*w, a = float(i)*2.4+a0; s += step(c.z, unpackRGBAToDepth(texture2D(m,c.xy+r*vec2(cos(a),sin(a))))); }
       s /= uTap; }
   }
-  gShadow = mix(s, 1., smoothstep(.42,.5,edge)); return gShadow;
+  gShadow = mix(s, 1., smoothstep(.42,.5,edge))*smoothstep(0., .12, abs(dot(normalize(vNW),uSun))); return gShadow;   // walls edge-on to the sun fade out instead of speckling
 }
 #define getShadow beedShadow
 #endif
@@ -276,27 +276,59 @@ const terrainMat = patch(new THREE.MeshStandardMaterial({ vertexColors: true, ro
       float f = .10+.90*pow(1.-max(dot(normalize(cameraPosition-vW),vec3(0.,1.,0.)),0.), 3.5); outgoingLight = mix(outgoingLight, texture2D(uRefl,ruv).rgb, wet*f*uF[6]); }`,
 });
 const solidMat = patch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'solid', {
-  vpars: 'attribute float aK; varying float vK;', vend: 'vK = aK;',
-  pars: `varying float vK; uniform sampler2D tPN; float hh(vec3 p){ return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.55); }`,
+  vpars: 'attribute float aK; attribute vec4 aB; varying float vK; varying vec4 vB;', vend: 'vK = aK; vB = vec4(aB.x/255.*aB.y*.25, aB.y*.25, aB.z, aB.w);',
+  pars: `varying float vK; varying vec4 vB; float glass = 0., metalW = 0., glow = 0.; float bx(float x, float h, float w){ return clamp((h-abs(x))/w+.5, 0., 1.); } uniform sampler2D tPN; float hh(vec3 p){ return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.55); }`,
   albedo: `
     vec3 gn = normalize(vNW); bool top = abs(gn.y) > .5; vec2 tg = normalize(vec2(-gn.z,gn.x)+1e-5);
     vec2 wu = top ? vW.xz : vec2(dot(vW.xz,tg), vW.y); int K = int(vK+.5);
     vec4 w1 = texture2D(uN, wu*.031), w2 = texture2D(uN, vec2(wu.x*.12, wu.y*.011));
-    if (K <= 1) { float g = top ? smoothstep(.35,.9,w1.g)*.5 : smoothstep(.45,.95,w2.b)*.42 + smoothstep(2.4,0.,vW.y)*(.25+.5*w1.b);
-      diffuseColor.rgb *= mix(1., .82+.3*w1.r, uF[0]); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.21,.155,.11), g*uF[0]); }
+    float fu = fwidth(vB.x)+1e-4, fv = fwidth(vW.y)+1e-4;
+    if (K == 8) { float b = abs(fract(wu.x*7.)-.5), w = fwidth(wu.x)*7.+1e-3; diffuseColor.rgb *= mix(.45, 1., max(clamp((b-.28)/w+.5,0.,1.), bx(fract(vW.y/3.2)*3.2-.9,.06,fv))); }
+    if (K == 7) {      // painted fronts: frames, glass, grilles, sunshades, doors and shutters
+      vec3 wall = diffuseColor.rgb; float u = vB.x, L = max(floor(vB.y*4.+.5)*.25,.01); int a = int(vB.z+.5), q = int(vB.w+.5), lv = a&15, st = a>>5, sd = q>>5; bool shop = (a&16) != 0;
+      float n = float(q&31), f = floor(vW.y/3.2), v = vW.y-f*3.2, sf = float(st), se = float(sd);
+      vec3 trim = sd < 3 ? wall*.72 : sd < 5 ? vec3(.62,.60,.56) : vec3(.42,.26,.17);
+      if (f >= 1. && st > 2) diffuseColor.rgb = mix(diffuseColor.rgb, trim, bx(v,.10,fv));
+      if (sd == 6) diffuseColor.rgb = mix(diffuseColor.rgb, trim, step(vW.y,.95)*.8);
+      if (n > .5 && f < float(lv) && vW.y > 0.) {
+        float bw = L/n, bi = min(floor(u/bw), n-1.), x = u-(bi+.5)*bw, r = hh(vec3(bi+se, f, L+sf)), r2 = hh(vec3(f, bi*3.1, L*1.7+se));
+        if (shop && f < .5) {
+          float in_ = bx(x,bw*.44,fu)*bx(v-1.32,1.30,fv);
+          if (r < .5) { float dp = smoothstep(0.,2.6,v); vec3 goods = .5+.5*cos(6.28*(hh(vec3(floor(x*3.2),floor(v*2.6),bi+L))+vec3(0.,.33,.67))); float sh = step(v,2.1)*bx(fract(v*1.3)-.6,.33,fv*1.3+.05)*bx(fract(x*3.2)-.5,.42,fu*3.2+.05)*smoothstep(.30,.04,max(fu,fv));
+            diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.05,.036,.026), mix(vec3(.13,.085,.05), goods*vec3(.20,.15,.11), .4)*(.45+.75*r2), sh*.75), in_); glow = in_*(.25+.9*dp)*step(.12,r); }
+          else { float rib = .5+.5*sin(v*52.); vec3 c = r2 < .55 ? vec3(.36,.38,.39) : r2 < .75 ? vec3(.16,.27,.40) : r2 < .9 ? vec3(.20,.34,.25) : vec3(.42,.20,.12); diffuseColor.rgb = mix(diffuseColor.rgb, c*(1.-.35*rib*smoothstep(.10,.02,fv))*(.75+.4*w1.r), in_); metalW = in_; }
+          diffuseColor.rgb *= 1.-.45*smoothstep(1.7,2.7,v)*uF[3];
+        } else {
+          bool door = f < .5 && abs(bi-floor(n*.5)) < .5; float hw = door ? .5 : min(bw*.34, st < 3 ? .55 : st < 6 ? .75 : 1.05), lo = door ? .05 : .95, hi = door ? 2.1 : 2.2, mid = (lo+hi)*.5, hh2 = (hi-lo)*.5;
+          if (!door && r2 < .10) hw = 0.;
+          if (hw > 0.) {
+            float o = bx(x,hw+.08,fu)*bx(v-mid,hh2+.08,fv), i_ = bx(x,hw,fu)*bx(v-mid,hh2,fv);
+            float shade = bx(x,hw+.22,fu)*bx(v-2.40,.07,fv), under = bx(x,hw+.18,fu)*smoothstep(1.55,2.33,v)*step(v,2.33);
+            diffuseColor.rgb *= 1.-.42*under*uF[3]*step(lo,.96); diffuseColor.rgb = mix(diffuseColor.rgb, trim*1.1, o);
+            vec3 gc = door ? (sd < 4 ? vec3(.17,.09,.05) : vec3(.12,.20,.26)) : vec3(.035,.045,.055);
+            if (!door) { float cur = step(.62,r2)*step(abs(x),hw*.9); gc = mix(gc, mix(vec3(.30,.22,.16), vec3(.20,.27,.30), se/7.), cur*.55); }
+            diffuseColor.rgb = mix(diffuseColor.rgb, gc, i_);
+            float near_ = smoothstep(.07,.015,max(fu,fv)), bar = max(bx(x,.03,fu), st < 6 ? 0. : bx(abs(x)-hw*.5,.025,fu)); if (!door) { if (sd > 1) bar = max(bar, max(bx(fract(v*5.)-.5,.06,fv*5.), bx(fract(x*7.)-.5,.07,fu*7.))*near_*.8); diffuseColor.rgb = mix(diffuseColor.rgb, trim*.55, bar*i_); glass = i_*(1.-bar); glow = -glass*step(.80,r); }
+            if (f > .5 || st > 4) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.55,.52,.47), shade*step(.5,float(!door)));
+          } }
+      } }
+    if (K <= 1 || K == 7) { float g = top ? smoothstep(.35,.9,w1.g)*.5 : smoothstep(.45,.95,w2.b)*.42 + smoothstep(2.4,0.,vW.y)*(.25+.5*w1.b);
+      diffuseColor.rgb *= mix(1., .82+.3*w1.r, uF[0]); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.21,.155,.11), g*uF[0]*(1.-.7*max(glass,abs(glow)))); }
     if (K == 6 || K == 4) diffuseColor.rgb *= mix(1., .7+.4*w1.g, uF[0]);
     if (K == 2) diffuseColor.rgb *= .55;
-    aoK = mix(1., top ? 1. : .5+.5*smoothstep(0.,2.6,vW.y), uF[3]*float(K != 5 && K != 3));
+    aoK = mix(1., top ? 1. : .5+.5*smoothstep(0.,2.6,vW.y), uF[3]*float(K != 5 && K != 3)*(1.-.6*max(glow,0.)));
     if (gn.y < -.5) aoK = mix(1.,.5,uF[3]); diffuseColor.rgb *= mix(vec3(.34,.37,.48), vec3(1.), aoK);`,
-  rough: `roughnessFactor = K==2 ? .07 : K==3 ? .38 : K==4 ? .5 : K==6 ? .45 : .92; roughnessFactor = mix(.95, roughnessFactor, uF[2]);`,
-  metal: `metalnessFactor = (K==3 ? .75 : K==4 ? .4 : 0.)*uF[2];`,
+  rough: `roughnessFactor = K==2 ? .07 : K==3 ? .38 : K==4 ? .5 : K==6 ? .45 : .92; if (K==7) roughnessFactor = mix(mix(.92,.08,glass),.5,metalW); roughnessFactor = mix(.95, roughnessFactor, uF[2]);`,
+  metal: `metalnessFactor = (K==3 ? .75 : K==4 ? .4 : K==7 ? metalW*.35 : 0.)*uF[2];`,
   normal: `
-    if (K <= 1 || K == 4) { vec2 b = K == 4 ? vec2(0., cos(wu.y*52.)*.55) : (texture2D(tPN,wu*.4).xy*2.-1.)*.9; b *= uF[1];
+    if ((K <= 1 || K == 4 || K == 7) && glass < .5) { vec2 b = K == 4 ? vec2(0., cos(wu.y*52.)*.55) : (texture2D(tPN,wu*.4).xy*2.-1.)*.9; b *= uF[1];
       vec3 nw = top ? vec3(gn.x+b.x,gn.y,gn.z+b.y) : gn+vec3(tg.x,0.,tg.y)*b.x+vec3(0.,b.y,0.); normal = normalize((viewMatrix*vec4(nw,0.)).xyz); }`,
   emit: `
     if (K == 5) totalEmissiveRadiance += diffuseColor.rgb*2.6;
+    if (glow > 0.) totalEmissiveRadiance += (diffuseColor.rgb*1.6+vec3(.10,.062,.028))*glow*mix(.35,1.,uF[4]);
+    if (glow < 0.) totalEmissiveRadiance -= vec3(1.,.55,.22)*glow*.75*uF[4];
     if (K == 6) totalEmissiveRadiance += diffuseColor.rgb*.10*uF[4];
-    if (K == 2) { float r = hh(floor(vec3(wu.x/3.3, vW.y/3.2, dot(vW.xz,gn.xz)*.5))); if (r > .8) totalEmissiveRadiance += vec3(1.,.55,.2)*(.35+2.*(r-.8))*uF[4]; }`,
+    if (K == 2) { float r = hh(floor(vec3(wu.x/3.3, vW.y/3.2, dot(vW.xz,gn.xz)*.5+.25))); if (r > .8) totalEmissiveRadiance += vec3(1.,.55,.2)*(.35+2.*(r-.8))*uF[4]; }`,
 });
 const terrain = new THREE.Group(), city = new THREE.Group(); scene.add(terrain, city);
 { let off = 0; const pad = n => n + (-n & 3);
@@ -307,7 +339,7 @@ const terrain = new THREE.Group(), city = new THREE.Group(); scene.add(terrain, 
     at(P, 0, 3, false, 'position'); at(new Int8Array(raw.buffer, off, c.v * 3), 0, 3, true, 'normal'); off += pad(c.v * 3);
     const col = new Uint8Array(raw.buffer, off, c.v * 3), lin = new Uint8Array(c.v * 3); off += pad(c.v * 3);
     for (let i = 0; i < col.length; i++) lin[i] = Math.pow(col[i] / 255, 2.2) * 255 + .5;
-    at(lin, 0, 3, true, 'color'); at(new Uint8Array(raw.buffer, off, c.v), 0, 1, false, 'aK'); off += pad(c.v);
+    at(lin, 0, 3, true, 'color'); at(new Uint8Array(raw.buffer, off, c.v), 0, 1, false, 'aK'); off += pad(c.v); if (c.b) { at(new Uint8Array(raw.buffer, off, c.v * 4), 0, 4, false, 'aB'); off += c.v * 4; }
     g.setIndex(new THREE.BufferAttribute(c.w ? new Uint32Array(raw.buffer, off, c.i) : new Uint16Array(raw.buffer, off, c.i), 1)); off += pad(c.i * (c.w ? 4 : 2));
     const m = new THREE.Mesh(g, mat); m.castShadow = cast; m.receiveShadow = true; m.matrixAutoUpdate = false; group.add(m);
   } };
@@ -319,6 +351,17 @@ const terrain = new THREE.Group(), city = new THREE.Group(); scene.add(terrain, 
 }
 for (const s of C.signs) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(s.pos.flat(), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(s.uv.flat(), 2)); g.setIndex(s.idx); g.computeVertexNormals();
   city.add(new THREE.Mesh(g, patch(new THREE.MeshStandardMaterial({ map: tex[s.img], roughness: .4 }), 'sign', { emit: 'totalEmissiveRadiance += diffuseColor.rgb*.12;' }))); }
+
+// ================================================================== shop boards: real names on one shared picture
+{ const S = 2048, CW = 341, CH = 64, cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d'), P = [], T = [], I = [], pal = { health_care: [['#f4f4ef', '#b3202c'], ['#0d6b4f', '#ffffff'], ['#f4f4ef', '#14518c']], food_and_drink: [['#b3202c', '#ffe08a'], ['#f2b61c', '#5a1408']], lodging: [['#5a1a1a', '#ffd97a'], ['#f2b61c', '#6b1010']], education: [['#14406e', '#ffffff'], ['#f4f4ef', '#14406e']], services_and_business: [['#12386b', '#ffffff'], ['#f4f4ef', '#12386b'], ['#0f5e5a', '#ffffff']] }, any = [['#b3202c', '#ffffff'], ['#f2b61c', '#26140a'], ['#1d5fa8', '#ffffff'], ['#f4f4ef', '#a01822'], ['#1f7a43', '#ffffff'], ['#5b2a7a', '#ffe9a8']];
+  C.shops.forEach(([name, kind, px, py, ex, ey, w, z], i) => { const cx = (i % 6) * CW, cy = (i / 6 | 0) * CH, h = .76, pw = Math.min(CW - 3, w / h * CH) | 0, set = pal[kind] || any, [bg, fg] = set[(name.length * 7 + i) % set.length];
+    x.fillStyle = bg; x.fillRect(cx, cy, pw, CH); x.strokeStyle = fg; x.globalAlpha = .55; x.lineWidth = 2; x.strokeRect(cx + 4, cy + 4, pw - 8, CH - 8); x.globalAlpha = 1; x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const font = n => x.font = `700 ${n}px "Noto Sans Devanagari", "Kohinoor Devanagari", system-ui, sans-serif`; font(34); const tw = x.measureText(name).width, room = pw - 22, words = name.split(' ');
+    if (tw > room * 1.45 && words.length > 1) { let a = '', b = name; for (let k = 1; k < words.length; k++) { const l = words.slice(0, k).join(' '); if (Math.abs(l.length * 2 - name.length) < Math.abs((a.length || 99) * 2 - name.length)) { a = l; b = words.slice(k).join(' '); } } font(22); const q = Math.min(1, room / Math.max(x.measureText(a).width, x.measureText(b).width)); font(22 * q); x.fillText(a, cx + pw / 2, cy + 21); x.fillText(b, cx + pw / 2, cy + 45); }
+    else { font(Math.min(34, 34 * room / tw)); x.fillText(name, cx + pw / 2, cy + CH / 2 + 2); }
+    const n = P.length / 3, u0 = cx / S, u1 = (cx + pw) / S, v0 = 1 - (cy + CH - .5) / S, v1 = 1 - (cy + .5) / S; for (const [a, b, u, v] of [[-1, 0, u0, v0], [1, 0, u1, v0], [1, 1, u1, v1], [-1, 1, u0, v1]]) { P.push(px + ex * a * w / 2, z + b * h, -(py + ey * a * w / 2)); T.push(u, v); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); });
+  const g = new THREE.BufferGeometry(), t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2)); g.setIndex(I); g.computeVertexNormals();
+  const b = new THREE.Mesh(g, patch(new THREE.MeshStandardMaterial({ map: t, roughness: .5 }), 'board', { emit: 'totalEmissiveRadiance += diffuseColor.rgb*.22*uF[4];' })); b.receiveShadow = true; city.add(b); t.onUpdate = () => { cv.width = cv.height = 1; t.onUpdate = null; }; }
 
 // ================================================================== Shivaji Maharaj statue: sculpted bronze, two levels of detail
 const statue = new THREE.LOD();

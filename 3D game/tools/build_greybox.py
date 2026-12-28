@@ -134,6 +134,10 @@ for e in osm["elements"]:
         w = round(w * 0.6, 1)                  # dual carriageways are mapped as two one-way ways
     for ln in lines_of(line.intersection(area)):
         roads.append({"id": e["id"], "hw": hw, "w": w, "h": h, "group": group, "oneway": oneway, "line": ln, "tags": t})
+if GAME:                                       # the game build lives in ../beed-game
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "beed-game/tools"))
+    import build_game
+    build_game.add_roads(roads, area, ROADS)
 stats["road_ways"] = len({r["id"] for r in roads})
 road_union = unary_union([r["line"].buffer(r["w"] / 2) for r in roads])
 road_major_union = prep(unary_union([r["line"].buffer(r["w"] / 2 + 1.0) for r in roads if r["hw"] not in LANES]))
@@ -295,10 +299,8 @@ ctx = SimpleNamespace(ms=ms, materials=MATERIALS, roads=roads, buildings=buildin
 chowk.modify_buildings(ctx)
 
 if GAME:                                       # fill gaps with real footprints OpenStreetMap doesn't have
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "beed-game/tools"))
-    import build_game
     chowk.make_sign_texture = lambda path, *a, **k: path       # reuse the sign images already built (they need Windows fonts)
-    stats["buildings_extra"] = build_game.add_extra_buildings(buildings, area, road_union, parks, CENTER, BUILDING_PALETTE, h01,
+    stats["buildings_extra"] = build_game.add_extra_buildings(buildings, area, road_union, parks, CENTER, h01,
                                                               FLOOR_H, PARAPET)
 
 # ================================================================== ground + parks
@@ -479,7 +481,8 @@ def facade_and_roof(b):
 
 footprints = []
 for b in buildings:
-    facade_and_roof(b)
+    if not GAME:                               # the game draws its own lighter buildings
+        facade_and_roof(b)
     footprints.append([round(b["height"], 1), [round(v, 2) for xy in ensure_ccw(list(b["poly"].exterior.coords)[:-1]) for v in xy]])
     stats["buildings"] += 1
 
