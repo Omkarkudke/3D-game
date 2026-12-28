@@ -12,7 +12,7 @@ Coordinates in the 3D files follow glTF: 1 unit = 1 metre, +Y up, +X = east, -Z 
 Origin (0,0,0) = Chhatrapati Shivaji Maharaj statue.
 
 Run:  python tools/build_greybox.py      Needs: numpy, shapely, pillow
-      python tools/build_greybox.py --game    packs the playable game (game/city_data.js) instead
+      python tools/build_greybox.py --game    packs the playable game (beed-game/city_data.js) instead
 """
 import base64
 import hashlib
@@ -295,6 +295,7 @@ ctx = SimpleNamespace(ms=ms, materials=MATERIALS, roads=roads, buildings=buildin
 chowk.modify_buildings(ctx)
 
 if GAME:                                       # fill gaps with real footprints OpenStreetMap doesn't have
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "beed-game/tools"))
     import build_game
     chowk.make_sign_texture = lambda path, *a, **k: path       # reuse the sign images already built (they need Windows fonts)
     stats["buildings_extra"] = build_game.add_extra_buildings(buildings, area, road_union, parks, CENTER, BUILDING_PALETTE, h01,

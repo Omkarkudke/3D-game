@@ -76,6 +76,7 @@ button:active{background:var(--hot);color:#2a1020}
 <div id="load"><b lang="mr">बीड</b><span id="msg">Loading the city…</span><div id="bar"><i></i></div></div>
 
 <script src="city_data.js"></script>
+<script src="statue_data.js"></script>
 <script type="module">
 import * as THREE from 'three';
 const $ = id => document.getElementById(id), C = window.CITY, Q = new URLSearchParams(location.search);
@@ -318,6 +319,32 @@ const terrain = new THREE.Group(), city = new THREE.Group(); scene.add(terrain, 
 }
 for (const s of C.signs) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(s.pos.flat(), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(s.uv.flat(), 2)); g.setIndex(s.idx); g.computeVertexNormals();
   city.add(new THREE.Mesh(g, patch(new THREE.MeshStandardMaterial({ map: tex[s.img], roughness: .4 }), 'sign', { emit: 'totalEmissiveRadiance += diffuseColor.rgb*.12;' }))); }
+
+// ================================================================== Shivaji Maharaj statue: sculpted bronze, two levels of detail
+const statue = new THREE.LOD();
+{ const D = window.STATUE, buf = await new Response(new Blob([Uint8Array.from(atob(D.geo), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); D.geo = null; let off = 0; const pad = n => n + (-n & 3);
+  const mat = patch(new THREE.MeshStandardMaterial({ color: 0x7c6249, roughness: .5, metalness: .7 }), 'bronze', {
+    vpars: 'attribute float aO; varying float vC; varying vec3 vL;', vend: 'vC = aO; vL = position;',
+    pars: 'varying float vC; varying vec3 vL; float cav = 0., patina = 0., grit = 0.;',
+    albedo: `
+      vec3 sn = normalize(vNW); vec4 g1 = texture2D(uN, vL.xy*.9+vL.z*.6), g2 = texture2D(uN, vL.zy*3.1+vL.x*2.3); grit = g1.r*.5+g2.g*.5;
+      cav = smoothstep(.82,.25,vC); float dustT = smoothstep(.35,.95,sn.y)*(.35+.65*g1.g), drip = smoothstep(.52,.80,texture2D(uN,vec2(vL.x*2.6+vL.z*2.1,vL.y*.16)).b);
+      patina = clamp(cav*.55*(.4+grit) + drip*.30*step(sn.y,.6), 0., .8)*uF[0];
+      diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.35,1.28,1.18), smoothstep(.86,1.,vC)*uF[0]*.8);
+      diffuseColor.rgb *= mix(1., .72+.56*grit, uF[0]);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.125,.165,.135), patina); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.36,.29,.21), dustT*.45*uF[0]);
+      aoK = mix(1., .22+.78*vC, uF[3]); diffuseColor.rgb *= mix(vec3(.30,.32,.40), vec3(1.), aoK); patina = max(patina, dustT*.6*uF[0]);`,
+    rough: 'roughnessFactor = mix(.62, mix(.42,.66,grit)+patina*.40, uF[2]);', metal: 'metalnessFactor = mix(.35, .66*(1.-patina), uF[2]);',
+    normal: '{ vec2 b = (vec2(g2.b,g2.a)-.5)*.16*uF[1]; normal = normalize(normal + vec3(b, 0.)); }' });
+  D.lod.forEach((l, k) => { const g = new THREE.BufferGeometry(), at = (T, n, norm, name) => g.setAttribute(name, new THREE.BufferAttribute(T, n, norm)), q = new Uint16Array(buf, off, l.v * 3), P = new Float32Array(l.v * 3); off += pad(l.v * 6);
+    for (let i = 0; i < P.length; i++) P[i] = q[i] * D.q + D.o[i % 3];
+    at(P, 3, false, 'position'); at(new Int8Array(buf, off, l.v * 3), 3, true, 'normal'); off += pad(l.v * 3); at(new Uint8Array(buf, off, l.v), 1, true, 'aO'); off += pad(l.v);
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, off, l.i), 1)); off += pad(l.i * 2);
+    const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.matrixAutoUpdate = false; statue.addLevel(m, k ? 45 : 0, .06);
+    if (k) { const N = g.attributes.normal, sg = new THREE.BufferGeometry(), sp = P.slice(); for (let i = 0; i < sp.length; i++) sp[i] -= N.array[i] / 127 * .030; sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setIndex(g.index);
+      const s = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, shadowSide: THREE.FrontSide })); s.castShadow = true; statue.add(s); } });   // a light copy, slightly shrunk, casts the shadow
+  const at = C.landmarks.find(l => l.id === 'shivaji_statue'), up = C.landmarks.find(l => l.id === 'subhash_chowk');      // faces up Jalna Road
+  statue.position.set(at.x, 5.52 + .118 * 2.7, -at.y); statue.scale.setScalar(2.7); statue.rotation.y = Math.atan2(up.y - at.y, up.x - at.x); city.add(statue); }
 
 // ================================================================== trees: leaf cards, one mesh per 240 m block
 const leafTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
@@ -601,7 +628,7 @@ function render(dt) {
   renderer.info.reset(); renderer.shadowMap.needsUpdate = true;
   const mir = MR && fx[6] && fx[2] && puddleNear(); U.uReflOn.value = +!!mir; U.uRefl.value = null;
   if (mir) { mcam.copy(camera); const t = v.set(0, 0, -1).applyQuaternion(camera.quaternion).add(camera.position), up2 = new V3(0, 1, 0).applyQuaternion(camera.quaternion); up2.y *= -1; mcam.position.set(camera.position.x, 2 * PLANE - camera.position.y, camera.position.z); mcam.up.copy(up2.negate()); mcam.up.set(0, 1, 0); mcam.lookAt(t.x, 2 * PLANE - t.y, t.z); mcam.far = 420; mcam.updateProjectionMatrix(); mcam.updateMatrixWorld();
-    U.uReflVP.value.multiplyMatrices(mcam.projectionMatrix, mcam.matrixWorldInverse); terrain.visible = tracks.visible = dustP.visible = false; renderer.setRenderTarget(MR); renderer.clear(); renderer.render(scene, mcam); terrain.visible = tracks.visible = dustP.visible = true; U.uRefl.value = MR.texture; }
+    U.uReflVP.value.multiplyMatrices(mcam.projectionMatrix, mcam.matrixWorldInverse); terrain.visible = tracks.visible = dustP.visible = false; statue.levels[1].distance = 0; renderer.setRenderTarget(MR); renderer.clear(); renderer.render(scene, mcam); statue.levels[1].distance = 45; terrain.visible = tracks.visible = dustP.visible = true; U.uRefl.value = MR.texture; }
   renderer.setRenderTarget(RT); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera); stats.calls = renderer.info.render.calls; stats.tris = renderer.info.render.triangles;
   vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); if (snap) prevVP.copy(vp); finalU.inv.value.copy(vp).invert(); finalU.prev.value.copy(prevVP); finalU.shut.value = clamp(.011 / Math.max(dt, .004), .1, 1); prevVP.copy(vp);
   v.copy(camera.position).addScaledVector(SUN, 900).project(camera); const fwd = new V3(0, 0, -1).applyQuaternion(camera.quaternion).dot(SUN); T.sunP.value.set(v.x * .5 + .5, v.y * .5 + .5, fwd > .1 && fx[9] ? clamp((fwd - .1) * 1.6, 0, 1) * clamp(1.6 - Math.max(Math.abs(v.x), Math.abs(v.y)), 0, 1) : 0);
