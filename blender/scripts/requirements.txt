@@ -1,0 +1,7 @@
+overturemaps
+shapely>=2.1
+pyproj
+numpy
+pillow
+rasterio
+s2sphere

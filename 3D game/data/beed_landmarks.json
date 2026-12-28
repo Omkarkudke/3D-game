@@ -1,0 +1,77 @@
+{
+  "origin": {
+    "lat": 18.99009,
+    "lon": 75.75314,
+    "note": "Origin (0,0) = statue. local_m: x_east / z_north in metres. In the .glb/.obj files north is -Z (glTF convention). 1 unit = 1 m",
+    "metres_per_deg_lon": 105261.4,
+    "metres_per_deg_lat": 110574
+  },
+  "play_area_km2": 1.018,
+  "landmarks": [
+    {
+      "id": "shivaji_statue",
+      "name": "Chhatrapati Shivaji Maharaj Statue (Shivaji Chowk)",
+      "lat": 18.99009,
+      "lon": 75.75314,
+      "confidence": "high",
+      "source": "OSM node 11841899158 (tourism=artwork, name:mr=श्री छत्रपती शिवाजी महाराज पुतळा), centre of NH361F roundabout",
+      "local_m": {
+        "x_east": 0,
+        "z_north": 0
+      },
+      "dist_from_statue_m": 0
+    },
+    {
+      "id": "bashirganj",
+      "name": "Bashirganj (road + market)",
+      "lat": 18.98944,
+      "lon": 75.75508,
+      "confidence": "medium-high",
+      "source": "OSM address 'Bashir Ganj, Bir, Beed' on the road running ESE from Shivaji Chowk",
+      "local_m": {
+        "x_east": 204,
+        "z_north": -72
+      },
+      "dist_from_statue_m": 216
+    },
+    {
+      "id": "karanja",
+      "name": "Karanja (tower) - BEST GUESS",
+      "lat": 18.98912,
+      "lon": 75.75907,
+      "confidence": "low",
+      "source": "Crossroads on Karanja Road (same road as Bashirganj, continuing east). Two OSM addresses 'Karanja Road' at 75.7576 and 75.7591. Exact tower point not in any public data found - confirm.",
+      "local_m": {
+        "x_east": 624,
+        "z_north": -107
+      },
+      "dist_from_statue_m": 633
+    },
+    {
+      "id": "subhash_chowk",
+      "name": "Subhash Chowk (Jalna Rd x Subhash Rd, near bus stand) - LIKELY",
+      "lat": 18.99383,
+      "lon": 75.75415,
+      "confidence": "medium-low",
+      "source": "Junction where Subhash Road (10+ OSM addresses along it) leaves Jalna Road next to Beed bus stand",
+      "local_m": {
+        "x_east": 106,
+        "z_north": 414
+      },
+      "dist_from_statue_m": 427
+    },
+    {
+      "id": "nagar_naka_bamb_circle",
+      "name": "Old Nagar Naka / Bamb Circle",
+      "lat": 18.99079,
+      "lon": 75.74487,
+      "confidence": "high",
+      "source": "NH361F x north-south road junction; two OSM addresses read 'Bamb Circle, Old Nagar Naka, Nagar Road' right beside it",
+      "local_m": {
+        "x_east": -871,
+        "z_north": 77
+      },
+      "dist_from_statue_m": 874
+    }
+  ]
+}

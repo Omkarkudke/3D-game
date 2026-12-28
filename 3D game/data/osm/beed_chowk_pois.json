@@ -1,0 +1,308 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-17T11:34:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3919936516,
+  "lat": 18.9893900,
+  "lon": 75.7530233,
+  "tags": {
+    "amenity": "bank",
+    "name": "Axis ATM,Brach"
+  }
+},
+{
+  "type": "node",
+  "id": 3920722205,
+  "lat": 18.9885333,
+  "lon": 75.7526317,
+  "tags": {
+    "addr:street": "Barshi road",
+    "amenity": "bank",
+    "name": "Axis ATM,Branch"
+  }
+},
+{
+  "type": "node",
+  "id": 6905010080,
+  "lat": 18.9870560,
+  "lon": 75.7531062,
+  "tags": {
+    "addr:city": "Beed",
+    "addr:district": "BEED",
+    "addr:full": "Civil Surgeon District General Hospital, Barshi Road, Beed",
+    "addr:postcode": "431122",
+    "addr:state": "Maharashtra",
+    "amenity": "blood_bank",
+    "contact:mobile": "9822541028",
+    "contact:phone": "2442220609",
+    "email": "bloodbankbeed@rediffmail.com",
+    "fax": "02442 222618",
+    "name": "Civil Surgeon General Hospital Blood Bank, Beed",
+    "opening_hours": "24/7",
+    "operator:type": "government",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7210926931,
+  "lat": 18.9875791,
+  "lon": 75.7517048,
+  "tags": {
+    "addr:district": "Beed",
+    "addr:full": "Rajiv Gandhi MArg, Datta Nagar",
+    "addr:postcode": "431122",
+    "addr:state": "Maharashtra",
+    "amenity": "hospital",
+    "name": "Mahananda Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7210934862,
+  "lat": 18.9871131,
+  "lon": 75.7525121,
+  "tags": {
+    "addr:district": "Beed",
+    "addr:full": "Opposit, Civil Hospital Rd",
+    "addr:postcode": "431122",
+    "addr:state": "Maharashtra",
+    "amenity": "hospital",
+    "name": "Sanap Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7648906319,
+  "lat": 18.9895050,
+  "lon": 75.7551400,
+  "tags": {
+    "addr:district": "Beed",
+    "addr:full": "NP Shopping Complex, Beed",
+    "addr:postcode": "431122",
+    "addr:state": "Maharastra",
+    "amenity": "hospital",
+    "name": "Pakhare Eye Care Centre Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7648906330,
+  "lat": 18.9894261,
+  "lon": 75.7521128,
+  "tags": {
+    "addr:district": "Beed",
+    "addr:full": "Shivaji Chowk, Datta Nagar, Beed",
+    "addr:postcode": "431122",
+    "addr:state": "Maharastra",
+    "amenity": "hospital",
+    "name": "Tirupati Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7648906334,
+  "lat": 18.9882490,
+  "lon": 75.7522940,
+  "tags": {
+    "addr:district": "Beed",
+    "addr:full": "Barshi Road, Near Shivaji Chowk, Beed",
+    "addr:postcode": "431122",
+    "addr:state": "Maharastra",
+    "amenity": "hospital",
+    "name": "Shree Bhagwan Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7648906352,
+  "lat": 18.9894390,
+  "lon": 75.7550836,
+  "tags": {
+    "addr:district": "Beed",
+    "addr:full": "Bashir Ganj, Bir, Beed",
+    "addr:postcode": "431122",
+    "addr:state": "Maharastra",
+    "amenity": "dentist",
+    "name": "Ideal Dental Clinic & Implant Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 11841882407,
+  "lat": 18.9905395,
+  "lon": 75.7529834,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Hindustan Petroleum",
+    "brand:wikidata": "Q1619375",
+    "fuel:diesel": "yes",
+    "fuel:petrol": "yes",
+    "name": "HP Petrol Station",
+    "official_name": "Hindustan Petroleum"
+  }
+},
+{
+  "type": "node",
+  "id": 11841891868,
+  "lat": 18.9892401,
+  "lon": 75.7526696,
+  "tags": {
+    "addr:city": "Beed",
+    "addr:district": "Beed",
+    "addr:postcode": "431122",
+    "amenity": "bank",
+    "brand": "Union Bank of India",
+    "brand:wikidata": "Q2004078",
+    "name": "Union Bank of India"
+  }
+},
+{
+  "type": "node",
+  "id": 11841899158,
+  "lat": 18.9900894,
+  "lon": 75.7531415,
+  "tags": {
+    "artwork_type": "statue",
+    "name:mr": "श्री छत्रपती शिवाजी महाराज पुतळा",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11841909378,
+  "lat": 18.9912341,
+  "lon": 75.7509342,
+  "tags": {
+    "addr:city": "Beed",
+    "addr:district": "Beed",
+    "addr:postcode": "431122",
+    "amenity": "courthouse",
+    "name": "District and Session Court, Beed"
+  }
+},
+{
+  "type": "node",
+  "id": 12632590326,
+  "lat": 18.9897233,
+  "lon": 75.7534115,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Bharat Petroleum",
+    "brand:wikidata": "Q854826",
+    "fuel:diesel": "yes",
+    "fuel:petrol": "yes",
+    "name": "Bharat Petroleum",
+    "name:en": "भारत पेट्रोलियम"
+  }
+},
+{
+  "type": "way",
+  "id": 240974995,
+  "center": {
+    "lat": 18.9930148,
+    "lon": 75.7535624
+  },
+  "tags": {
+    "addr:city": "Beed",
+    "addr:housenumber": "Shriram Nagar",
+    "addr:postcode": "431133",
+    "addr:street": "Jalna Road",
+    "amenity": "bus_station",
+    "building": "roof",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Beed Bus Stand",
+    "network": "Maharashtra State Road Transport Corporation",
+    "operator": "MSRTC",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "way",
+  "id": 461551963,
+  "center": {
+    "lat": 18.9880518,
+    "lon": 75.7536286
+  },
+  "tags": {
+    "building": "yes",
+    "name": "SP Office / Passport Office Beed",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 465359364,
+  "center": {
+    "lat": 18.9907648,
+    "lon": 75.7542924
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "श्री छत्रपती संभाजी महाराज क्रीडांगण",
+    "name:etymology:wikidata": "Q239505"
+  }
+},
+{
+  "type": "way",
+  "id": 791903702,
+  "center": {
+    "lat": 18.9881028,
+    "lon": 75.7531521
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 886845594,
+  "center": {
+    "lat": 18.9877801,
+    "lon": 75.7551581
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 886845595,
+  "center": {
+    "lat": 18.9883197,
+    "lon": 75.7505992
+  },
+  "tags": {
+    "amenity": "prison",
+    "name": "District Prison, Beed"
+  }
+},
+{
+  "type": "way",
+  "id": 1276422348,
+  "center": {
+    "lat": 18.9892047,
+    "lon": 75.7539083
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Zilla Parishad, Beed"
+  }
+}
+
+  ]
+}

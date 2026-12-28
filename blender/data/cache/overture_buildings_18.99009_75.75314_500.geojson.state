@@ -1,0 +1,14 @@
+{
+  "last_release": "2026-12-16.0",
+  "last_run": "2026-12-19T15:41:17.458631+00:00",
+  "theme": "buildings",
+  "type": "building",
+  "bbox": {
+    "xmin": 75.75018401082144,
+    "ymin": 18.987275952250307,
+    "xmax": 75.75609908767252,
+    "ymax": 18.99290280384526
+  },
+  "backend": "geojson",
+  "output": "C:\\Users\\omkar\\OneDrive\\Desktop\\3D Game\\blender\\data\\cache\\overture_buildings_18.99009_75.75314_500.geojson"
+}

@@ -1,0 +1,207 @@
+{
+  "note": "Hand-placed detail at Shivaji Chowk. Street View screenshots were used as visual reference only.",
+  "items": [
+    {
+      "what": "Cream 5-storey building with dome (ADDED - not in OSM; footprint estimated)",
+      "x_east": -9.8,
+      "y_north": 67.6,
+      "reference_photos": [
+        3,
+        2
+      ],
+      "position_accuracy": "approximate - check on site"
+    },
+    {
+      "what": "Round island with lawn, stone curb and golden railing",
+      "x_east": 0.2,
+      "y_north": -1.6,
+      "reference_photos": [
+        2,
+        5,
+        6
+      ],
+      "position_accuracy": "island size from OSM roundabout ring"
+    },
+    {
+      "what": "Cream pedestal with carved panels + bronze equestrian statue facing NNE (up Jalna Rd)",
+      "x_east": 0,
+      "y_north": 0,
+      "reference_photos": [
+        2,
+        5,
+        6
+      ],
+      "position_accuracy": "position from OSM; facing direction estimated from photos 2 and 5"
+    },
+    {
+      "what": "~36 m flagpole with saffron flag (twin-pennant)",
+      "x_east": -1.8,
+      "y_north": 9.4,
+      "reference_photos": [
+        2,
+        5,
+        6
+      ],
+      "position_accuracy": "approximate spot inside island"
+    },
+    {
+      "what": "~10 m small saffron flag",
+      "x_east": 9.2,
+      "y_north": -6.6,
+      "reference_photos": [
+        2,
+        5
+      ],
+      "position_accuracy": "approximate"
+    },
+    {
+      "what": "~24 m high-mast light with lamp crown",
+      "x_east": -8.8,
+      "y_north": -7.6,
+      "reference_photos": [
+        5,
+        6
+      ],
+      "position_accuracy": "approximate"
+    },
+    {
+      "what": "Blue flag on high mast at west median nose",
+      "x_east": -35.5,
+      "y_north": 8.6,
+      "reference_photos": [
+        1
+      ],
+      "position_accuracy": "median from OSM carriageways"
+    },
+    {
+      "what": "Blue flag on high mast at north median nose",
+      "x_east": 17.5,
+      "y_north": 28.3,
+      "reference_photos": [
+        4,
+        7
+      ],
+      "position_accuracy": "median from OSM carriageways"
+    },
+    {
+      "what": "Traffic signal",
+      "x_east": 17.3,
+      "y_north": 31.0,
+      "reference_photos": [
+        4
+      ],
+      "position_accuracy": "approximate"
+    },
+    {
+      "what": "HP petrol pump canopy, dispensers, price pylon",
+      "x_east": -16.5,
+      "y_north": 49.7,
+      "reference_photos": [
+        2,
+        3
+      ],
+      "position_accuracy": "position from OSM; size estimated"
+    },
+    {
+      "what": "Bharat Petroleum canopy (yellow / blue)",
+      "x_east": 28.6,
+      "y_north": -40.5,
+      "reference_photos": [
+        5
+      ],
+      "position_accuracy": "position from OSM; size estimated"
+    },
+    {
+      "what": "Green overhead sign: Ahilya Nagar 143 / Pune 243 / Mumbai 401",
+      "x_east": -72.8,
+      "y_north": 10.6,
+      "reference_photos": [
+        1
+      ],
+      "position_accuracy": "approximate distance from chowk"
+    },
+    {
+      "what": "Green overhead sign: Jalna / Aurangabad (no distances visible)",
+      "x_east": 27.8,
+      "y_north": 90.3,
+      "reference_photos": [
+        3,
+        4
+      ],
+      "position_accuracy": "approximate"
+    },
+    {
+      "what": "Zebra crossings at each arm of the roundabout",
+      "x_east": 0.2,
+      "y_north": -1.6,
+      "reference_photos": [
+        1,
+        7
+      ],
+      "position_accuracy": "standard placement"
+    },
+    {
+      "what": "Hoarding (blank board - no political faces/ads)",
+      "x_east": -51.5,
+      "y_north": 34.0,
+      "reference_photos": [
+        3,
+        4,
+        5
+      ],
+      "position_accuracy": "approximate corner"
+    },
+    {
+      "what": "Hoarding (blank board - no political faces/ads)",
+      "x_east": 56.0,
+      "y_north": 40.0,
+      "reference_photos": [
+        3,
+        4,
+        5
+      ],
+      "position_accuracy": "approximate corner"
+    },
+    {
+      "what": "Hoarding (blank board - no political faces/ads)",
+      "x_east": -50.0,
+      "y_north": -42.0,
+      "reference_photos": [
+        3,
+        4,
+        5
+      ],
+      "position_accuracy": "approximate corner"
+    },
+    {
+      "what": "Hoarding (blank board - no political faces/ads)",
+      "x_east": 64.0,
+      "y_north": -30.0,
+      "reference_photos": [
+        3,
+        4,
+        5
+      ],
+      "position_accuracy": "approximate corner"
+    },
+    {
+      "what": "~40 m telecom lattice tower (BSNL, Bashirganj)",
+      "x_east": 105.0,
+      "y_north": -48.0,
+      "reference_photos": [
+        2,
+        4
+      ],
+      "position_accuracy": "approximate - local listings place it near Bashirganj"
+    },
+    {
+      "what": "Compound wall of Chh. Sambhaji Maharaj sports ground, scalloped top + grilles facing Jalna Rd",
+      "x_east": 120.3,
+      "y_north": 77.5,
+      "reference_photos": [
+        4
+      ],
+      "position_accuracy": "wall line from OSM park outline"
+    }
+  ]
+}

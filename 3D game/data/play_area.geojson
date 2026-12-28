@@ -1,0 +1,161 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Beed play area v1",
+        "area_km2": 1.018,
+        "note": "L-shape: 1.0 x 0.85 km core + 0.7 x 0.24 km highway corridor to Nagar Naka"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.744115,
+              18.989547
+            ],
+            [
+              75.750765,
+              18.989547
+            ],
+            [
+              75.750765,
+              18.988281
+            ],
+            [
+              75.760265,
+              18.988281
+            ],
+            [
+              75.760265,
+              18.995968
+            ],
+            [
+              75.750765,
+              18.995968
+            ],
+            [
+              75.750765,
+              18.991718
+            ],
+            [
+              75.744115,
+              18.991718
+            ],
+            [
+              75.744115,
+              18.989547
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "shivaji_statue",
+        "name": "Chhatrapati Shivaji Maharaj Statue (Shivaji Chowk)",
+        "confidence": "high",
+        "source": "OSM node 11841899158 (tourism=artwork, name:mr=श्री छत्रपती शिवाजी महाराज पुतळा), centre of NH361F roundabout",
+        "local_m": {
+          "x_east": 0,
+          "z_north": 0
+        },
+        "dist_from_statue_m": 0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.75314,
+          18.99009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bashirganj",
+        "name": "Bashirganj (road + market)",
+        "confidence": "medium-high",
+        "source": "OSM address 'Bashir Ganj, Bir, Beed' on the road running ESE from Shivaji Chowk",
+        "local_m": {
+          "x_east": 204,
+          "z_north": -72
+        },
+        "dist_from_statue_m": 216
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.75508,
+          18.98944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "karanja",
+        "name": "Karanja (tower) - BEST GUESS",
+        "confidence": "low",
+        "source": "Crossroads on Karanja Road (same road as Bashirganj, continuing east). Two OSM addresses 'Karanja Road' at 75.7576 and 75.7591. Exact tower point not in any public data found - confirm.",
+        "local_m": {
+          "x_east": 624,
+          "z_north": -107
+        },
+        "dist_from_statue_m": 633
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.75907,
+          18.98912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "subhash_chowk",
+        "name": "Subhash Chowk (Jalna Rd x Subhash Rd, near bus stand) - LIKELY",
+        "confidence": "medium-low",
+        "source": "Junction where Subhash Road (10+ OSM addresses along it) leaves Jalna Road next to Beed bus stand",
+        "local_m": {
+          "x_east": 106,
+          "z_north": 414
+        },
+        "dist_from_statue_m": 427
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.75415,
+          18.99383
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "nagar_naka_bamb_circle",
+        "name": "Old Nagar Naka / Bamb Circle",
+        "confidence": "high",
+        "source": "NH361F x north-south road junction; two OSM addresses read 'Bamb Circle, Old Nagar Naka, Nagar Road' right beside it",
+        "local_m": {
+          "x_east": -871,
+          "z_north": 77
+        },
+        "dist_from_statue_m": 874
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.74487,
+          18.99079
+        ]
+      }
+    }
+  ]
+}

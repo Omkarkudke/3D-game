@@ -1,0 +1,24 @@
+can we make 3D Map of Beed City. 
+specifically Made for a Phone to use Through Phone app. can we make it. for references, Google Maps. and the images that people post 
+of the places we should be making. 
+
+So the Pipeline should be looking like we are importig some map of beed. for the starter we can just import soemthing that represents like 
+basic view. we don't want everything and everyone in there. what we want is few key areas in the main city. 
+
+-Shivaji Maharaj Statue. 
+-Bhashirganj road and that karanja Tower. 
+-Subhash Chowk and that Road. 
+- ALongside on the right, Nagar Naka, Bumb Circle. 
+
+that it like 1x1km of area. 
+but it should be accurate. and I should be able to play it in apple. as apple has better graphics. and I can test it on, 
+we can think of android build and all later. 
+
+hyperoptimise it it shoudn't lag. 
+it should be proper. 
+
+
+so, how it should look like, tell me right now, its simple MAp and a player that is exploring the city. through mobile. 
+WIth details, and accuracy. 
+
+also, tell me what tech stack we have to use for this. and all. that is important. I feel it should be compatible with springboot java and react native for the frontend. as already have application for it. 
