@@ -24,6 +24,8 @@ The map data the city is built from stays in `../3D game/data`, and the horse mo
 **Graphics button:** a switch for each of the 12 effects, and three quality modes. *Auto 60 fps* lowers detail when frames are late.
 The current frame rate is at the bottom of that sheet.
 
+**On foot:** walk, run, sprint and jump. Hold Run or Sprint on a phone; hold Shift or Q on a computer, and press Space to jump. The body builds up speed, leans into turns, and plants each foot where it lands.
+
 **Computer keys:** W A S D move, E gets in or out, F takes the helicopter, M opens the map, 1 to 8 jump to landmarks.
 In the jeep: Shift is nitro (a full tank lasts 13.5 seconds and refills in 9), Space brakes. On foot: Shift runs. In the helicopter: Space goes up, C goes down.
 
