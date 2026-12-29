@@ -19,6 +19,8 @@ Drive a jeep with nitro, fly a helicopter or walk around a real-scale 1.5 km² o
 The three files `index.html`, `city_data.js` and `statue_data.js` are all you need to play or host it.
 The map data the city is built from stays in `../3D game/data`, and the horse model in `../blender/data/assets/models`.
 
+**Weather button (or T key):** steps through *Sunset*, *Sunny day*, *Monsoon rain* and *Moonlit night*. The four are also listed in the Graphics panel, and the game remembers your choice. Only Sunset has puddles.
+
 **Graphics button:** a switch for each of the 12 effects, and three quality modes. *Auto 60 fps* lowers detail when frames are late.
 The current frame rate is at the bottom of that sheet.
 
