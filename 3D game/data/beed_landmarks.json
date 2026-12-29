@@ -36,16 +36,16 @@
     },
     {
       "id": "karanja",
-      "name": "Karanja (tower) - BEST GUESS",
-      "lat": 18.98912,
-      "lon": 75.75907,
-      "confidence": "low",
-      "source": "Crossroads on Karanja Road (same road as Bashirganj, continuing east). Two OSM addresses 'Karanja Road' at 75.7576 and 75.7591. Exact tower point not in any public data found - confirm.",
+      "name": "Karanja clock tower",
+      "lat": 18.989086,
+      "lon": 75.758812,
+      "confidence": "medium",
+      "source": "Street photos: stands at the road fork just past stop 13 on Karanja Road",
       "local_m": {
-        "x_east": 624,
-        "z_north": -107
+        "x_east": 597,
+        "z_north": -111
       },
-      "dist_from_statue_m": 633
+      "dist_from_statue_m": 607
     },
     {
       "id": "subhash_chowk",
@@ -62,16 +62,55 @@
     },
     {
       "id": "nagar_naka_bamb_circle",
-      "name": "Old Nagar Naka / Bamb Circle",
+      "name": "Dr. Babasaheb Ambedkar Chowk (Bamb Circle)",
       "lat": 18.99079,
       "lon": 75.74487,
       "confidence": "high",
-      "source": "NH361F x north-south road junction; two OSM addresses read 'Bamb Circle, Old Nagar Naka, Nagar Road' right beside it",
+      "source": "NH361F x north-south road junction; two OSM addresses read 'Bamb Circle, Old Nagar Naka, Nagar Road' right beside it; name board read in street photos",
       "local_m": {
         "x_east": -871,
         "z_north": 77
       },
       "dist_from_statue_m": 874
+    },
+    {
+      "id": "nagar_naka",
+      "name": "Nagar Naka",
+      "lat": 18.991808,
+      "lon": 75.738225,
+      "confidence": "medium",
+      "source": "Street photos stop 32 on Nagar Road",
+      "local_m": {
+        "x_east": -1570,
+        "z_north": 190
+      },
+      "dist_from_statue_m": 1581
+    },
+    {
+      "id": "district_hospital",
+      "name": "District Hospital",
+      "lat": 18.987241,
+      "lon": 75.753092,
+      "confidence": "medium",
+      "source": "Street photos stops 6-8 on Barshi Road, map place",
+      "local_m": {
+        "x_east": -5,
+        "z_north": -315
+      },
+      "dist_from_statue_m": 315
+    },
+    {
+      "id": "bus_stand",
+      "name": "Beed Bus Stand",
+      "lat": 18.992215,
+      "lon": 75.753473,
+      "confidence": "medium",
+      "source": "Street photos stops 5-8 on Jalna Road",
+      "local_m": {
+        "x_east": 35,
+        "z_north": 235
+      },
+      "dist_from_statue_m": 238
     }
   ]
 }

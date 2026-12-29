@@ -1,15 +1,17 @@
 # Beed 3D (the main game)
 
-Drive a jeep with nitro, fly a helicopter or walk around a real-scale 1 km² of central Beed. Runs in a browser on a phone or a computer.
+Drive a jeep with nitro, fly a helicopter or walk around a real-scale 1.5 km² of central Beed: Shivaji Chowk and Nagar, Barshi, Karanja and Jalna roads. Runs in a browser on a phone or a computer.
 
 **Play:** open `index.html`. It needs internet for the 3D library.
 
 | File | What |
 |---|---|
 | `index.html` | The game: rendering, driving, flying, walking, controls, menus |
-| `city_data.js` | The city: roads, 1,780 buildings, 192 named shops, trees, ground textures (generated) |
+| `city_data.js` | The city: roads, 2,651 buildings, 657 signs, trees, poles, dividers, ground textures (generated) |
 | `statue_data.js` | The Shivaji Maharaj statue, in a detailed and a light version (generated) |
 | `data/open_data.json` | Downloaded open data: building outlines, heights, shop names, extra lanes |
+| `data/street_notes.json` | What stands along the four roads, read by eye from street photos: names, floors, colours, trees, poles, walls. No images are stored |
+| `tools/street.py` | Places those notes on the map: which building is which, and what the map is missing |
 | `tools/fetch_open_data.py` | Refreshes `open_data.json`, about 30 seconds. Then run `build_game.py` |
 | `tools/build_game.py` | Makes `city_data.js`. Run `python "3D game/tools/build_greybox.py" --game` from the repository root |
 | `tools/build_statue.py` | Makes `statue_data.js`. Run `python beed-game/tools/build_statue.py`, about 30 seconds |
@@ -20,7 +22,7 @@ The map data the city is built from stays in `../3D game/data`, and the horse mo
 **Graphics button:** a switch for each of the 12 effects, and three quality modes. *Auto 60 fps* lowers detail when frames are late.
 The current frame rate is at the bottom of that sheet.
 
-**Computer keys:** W A S D move, E gets in or out, F takes the helicopter, M opens the map, 1 to 5 jump to landmarks.
+**Computer keys:** W A S D move, E gets in or out, F takes the helicopter, M opens the map, 1 to 8 jump to landmarks.
 In the jeep: Shift is nitro, Space brakes. On foot: Shift runs. In the helicopter: Space goes up, C goes down.
 
 **Helicopter:** `flight()` in `index.html` is a simplified physical model, not a scripted path. Engine torque turns the rotor, blade angle
@@ -28,8 +30,10 @@ and airflow through the disc give lift, tilting the disc tilts and moves the bod
 extra lift in forward flight, and an autopilot that holds a hover when you let go. It collides with buildings, trees, masts and canopies.
 
 ## What is real and what is guessed
-- **From real data:** building outlines, most heights (2023 estimates, rounded to whole floors), roads, business names.
-- **Guessed:** wall colours, windows, balconies, shutters, sign designs. A shop's map point can be 10 to 30 m off, so its sign may hang on a neighbour.
+- **From open map data:** building outlines, roads, and heights away from the four main roads (2023 estimates).
+- **From street photos, along the four roads:** floors, wall colours, shop and hotel names, sign colours, trees, poles, walls, gates, stalls, petrol pumps, the Karanja clock tower.
+- **Approximate:** photo positions are accurate to a few metres, sizes are estimates, and window and door patterns are generated. Vehicles, people and posters were left out.
+- **Guessed:** colours and details of buildings behind the main roads.
 
 ## Credits
 Map © OpenStreetMap contributors (ODbL). Extra buildings, lanes and places: Overture Maps (Google Open Buildings CC BY 4.0, Microsoft, Meta, Foursquare, TomTom).

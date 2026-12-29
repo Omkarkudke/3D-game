@@ -138,6 +138,7 @@ if GAME:                                       # the game build lives in ../beed
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "beed-game/tools"))
     import build_game
     build_game.add_roads(roads, area, ROADS)
+    build_game.split_highways(roads)
 stats["road_ways"] = len({r["id"] for r in roads})
 road_union = unary_union([r["line"].buffer(r["w"] / 2) for r in roads])
 road_major_union = prep(unary_union([r["line"].buffer(r["w"] / 2 + 1.0) for r in roads if r["hw"] not in LANES]))
@@ -302,6 +303,8 @@ if GAME:                                       # fill gaps with real footprints 
     chowk.make_sign_texture = lambda path, *a, **k: path       # reuse the sign images already built (they need Windows fonts)
     stats["buildings_extra"] = build_game.add_extra_buildings(buildings, area, road_union, parks, CENTER, h01,
                                                               FLOOR_H, PARAPET)
+    STREET = build_game.street.place(buildings, area, road_union, CENTER, osm, to_local, h01, PARAPET, parks)
+    street = STREET
 
 # ================================================================== ground + parks
 minx, miny, maxx, maxy = area.bounds
@@ -510,15 +513,16 @@ for e in osm["elements"]:
 # ================================================================== hand-placed chowk details (Street View reference)
 chowk.build(ctx)
 
-# Karanja tower placeholder (still unconfirmed)
+# Karanja tower (the game draws the real clock tower)
 kx, ky = LM["karanja"]["local_m"]["x_east"], LM["karanja"]["local_m"]["z_north"]
-ms("Landmark_Island").disc(kx, ky, 5.0, 0.25, seg=24)
-ms("Landmark_Island").ring_wall(kx, ky, 5.0, -0.1, 0.25, seg=24)
-kt = ms("Landmark_Karanja")
-kt.ring_wall(kx, ky, 4.0, 0.25, 0.9, seg=24)
-kt.box(kx, ky, 0.25, 2.6, 2.6, 10.0)
-kt.box(kx, ky, 10.25, 3.4, 3.4, 0.6)
-kt.box(kx, ky, 10.85, 1.6, 1.6, 1.4)
+if not GAME:
+    ms("Landmark_Island").disc(kx, ky, 5.0, 0.25, seg=24)
+    ms("Landmark_Island").ring_wall(kx, ky, 5.0, -0.1, 0.25, seg=24)
+    kt = ms("Landmark_Karanja")
+    kt.ring_wall(kx, ky, 4.0, 0.25, 0.9, seg=24)
+    kt.box(kx, ky, 0.25, 2.6, 2.6, 10.0)
+    kt.box(kx, ky, 10.25, 3.4, 3.4, 0.6)
+    kt.box(kx, ky, 10.85, 1.6, 1.6, 1.4)
 keepouts.append(Point(kx, ky).buffer(5.5))
 
 # ================================================================== trees
@@ -536,6 +540,8 @@ def try_tree(x, y, key, min_gap=6.0):
     return True
 
 
+if GAME:                                       # trees seen in the street photos come first
+    trees += [(t["x"], t["y"], "seen") for t in STREET["trees"]]
 for r in roads:                                # along main streets
     if r["hw"] in LANES:
         continue
@@ -551,6 +557,8 @@ for r in roads:                                # along main streets
             if h01(key) < 0.45:
                 continue
             off = r["w"] / 2 + 2.8 + h01(key + "o") * 1.5
+            if GAME and STREET["corridor"].contains(Point(a.x + s * nx * off, a.y + s * ny * off)):
+                continue
             try_tree(a.x + s * nx * off, a.y + s * ny * off, key)
 for p in parks:                                 # parks: scattered; sports ground: only along its edge
     poly = p["poly"].intersection(area)
@@ -599,6 +607,8 @@ for x, y, key in trees:
 stats["trees"] = len(trees)
 
 if GAME:
+    road_major_union = unary_union([r["line"].buffer(r["w"] / 2) for r in roads if r["hw"] in ("trunk", "primary")])
+    tower = (kx, ky, math.radians(80))              # clock side faces the road from the chowk
     build_game.pack(globals())
     sys.exit()
 

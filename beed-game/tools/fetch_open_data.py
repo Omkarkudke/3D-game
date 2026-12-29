@@ -18,7 +18,7 @@ from rasterio.windows import from_bounds
 from shapely.geometry import shape
 
 REPO=Path(__file__).resolve().parents[2];RELEASE=sys.argv[1] if len(sys.argv)>1 else '2026-12-16.0'
-X0,Y0,X1,Y1=75.7430,18.9872,75.7613,18.9971          # lon/lat box around the play area
+X0,Y0,X1,Y1=75.7365,18.9765,75.7617,19.0005          # lon/lat box around the play area
 CA=os.environ.get('SSL_CERT_FILE') or os.environ.get('CURL_CA_BUNDLE');PX=os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
 kw=dict(anonymous=True,region='us-west-2')
 if CA: kw['tls_ca_file_path']=CA;os.environ['CURL_CA_BUNDLE']=CA
