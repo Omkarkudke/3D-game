@@ -23,7 +23,7 @@ The map data the city is built from stays in `../3D game/data`, and the horse mo
 The current frame rate is at the bottom of that sheet.
 
 **Computer keys:** W A S D move, E gets in or out, F takes the helicopter, M opens the map, 1 to 8 jump to landmarks.
-In the jeep: Shift is nitro, Space brakes. On foot: Shift runs. In the helicopter: Space goes up, C goes down.
+In the jeep: Shift is nitro (a full tank lasts 13.5 seconds and refills in 9), Space brakes. On foot: Shift runs. In the helicopter: Space goes up, C goes down.
 
 **Helicopter:** `flight()` in `index.html` is a simplified physical model, not a scripted path. Engine torque turns the rotor, blade angle
 and airflow through the disc give lift, tilting the disc tilts and moves the body, and the tail rotor holds the nose. It includes ground effect,
