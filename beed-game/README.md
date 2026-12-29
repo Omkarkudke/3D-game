@@ -24,9 +24,13 @@ The map data the city is built from stays in `../3D game/data`, and the horse mo
 **Graphics button:** a switch for each of the 12 effects, and three quality modes. *Auto 60 fps* lowers detail when frames are late.
 The current frame rate is at the bottom of that sheet.
 
+**Two cars:** the jeep and a 1980 Rolls-Royce saloon. Tap the car's name (or press R) to change.
+
+**Drifting (Rolls-Royce only):** steer and hold Drift (Space on a computer) to start a slide. Keep the power on to hold it, steer in for more angle, steer the other way to flick into the opposite slide, and ease off to straighten. Longer slides raise the multiplier, up to ×8. Hitting something loses the score.
+
 **On foot:** walk, run, sprint and jump. Hold Run or Sprint on a phone; hold Shift or Q on a computer, and press Space to jump. The body builds up speed, leans into turns, and plants each foot where it lands.
 
-**Computer keys:** W A S D move, E gets in or out, F takes the helicopter, M opens the map, 1 to 8 jump to landmarks.
+**Computer keys:** W A S D move, R changes car, E gets in or out, F takes the helicopter, M opens the map, 1 to 8 jump to landmarks.
 In the jeep: Shift is nitro (a full tank lasts 13.5 seconds and refills in 9), Space brakes. On foot: Shift runs. In the helicopter: Space goes up, C goes down.
 
 **Helicopter:** `flight()` in `index.html` is a simplified physical model, not a scripted path. Engine torque turns the rotor, blade angle
